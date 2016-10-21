@@ -10,7 +10,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.github.leosilvadev:brandenburg:0.0.4-SNAPSHOT'
+    compile 'com.github.leosilvadev:brandenburg:0.0.10-SNAPSHOT'
 }
 ```
 
@@ -26,7 +26,7 @@ dependencies {
 <dependency>
   <groupId>com.github.leosilvadev</groupId>
   <artifactId>brandenburg</artifactId>
-  <version>0.0.4-SNAPSHOT</version>
+  <version>0.0.10-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -45,6 +45,47 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 	
+}
+```
+
+#### src/main/java/proxy/AuthorizerMiddleware.java
+```java
+package proxy;
+
+import com.github.leosilvadev.proxy.middlewares.Middleware;
+import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
+
+import io.vertx.ext.web.RoutingContext;
+
+@MiddlewareMapping
+public class AuthorizerMiddleware extends Middleware {
+
+	@Override
+	public void handleRequest(RoutingContext context) {
+		context.next();
+	}
+
+}
+
+```
+
+#### src/main/java/proxy/UsersAuthorizerMiddleware.java
+```java
+package proxy;
+
+import com.github.leosilvadev.proxy.middlewares.Middleware;
+import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
+
+import io.vertx.ext.web.RoutingContext;
+
+@MiddlewareMapping("/users")
+public class UsersAuthorizerMiddleware extends Middleware {
+
+	@Override
+	public void handleRequest(RoutingContext context) {
+		context.next();
+	}
+
 }
 ```
 
