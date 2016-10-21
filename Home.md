@@ -10,7 +10,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.github.leosilvadev:brandenburg:0.0.10-SNAPSHOT'
+    compile 'com.github.leosilvadev:brandenburg:0.0.12-SNAPSHOT'
 }
 ```
 
@@ -26,7 +26,7 @@ dependencies {
 <dependency>
   <groupId>com.github.leosilvadev</groupId>
   <artifactId>brandenburg</artifactId>
-  <version>0.0.10-SNAPSHOT</version>
+  <version>0.0.12-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -62,7 +62,7 @@ import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
 import io.vertx.ext.web.RoutingContext;
 
 @Middleware
-public class AuthorizerMiddleware extends Middleware {
+public class AuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
 	public void handleRequest(RoutingContext context) {
@@ -86,7 +86,7 @@ import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
 import io.vertx.ext.web.RoutingContext;
 
 @Middleware("/users/*")
-public class UsersAuthorizerMiddleware extends Middleware {
+public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
 	public void handleRequest(RoutingContext context) {
