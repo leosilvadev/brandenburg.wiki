@@ -30,8 +30,9 @@ dependencies {
 </dependency>
 ```
 
-
 #### src/main/java/proxy/Application.java
+Using @EnableBrandenburgProxy will scan your packages already (there is a @ScanComponent insinde that)
+
 ```java
 package proxy;
 
@@ -49,6 +50,9 @@ public class Application {
 ```
 
 #### src/main/java/proxy/AuthorizerMiddleware.java
+Using @Middleware will register your Middleware as a Bean.
+In this example this Middleware will intercept all requests.
+
 ```java
 package proxy;
 
@@ -57,7 +61,7 @@ import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
 
 import io.vertx.ext.web.RoutingContext;
 
-@MiddlewareMapping
+@Middleware
 public class AuthorizerMiddleware extends Middleware {
 
 	@Override
@@ -70,6 +74,9 @@ public class AuthorizerMiddleware extends Middleware {
 ```
 
 #### src/main/java/proxy/UsersAuthorizerMiddleware.java
+Using @Middleware will register your Middleware as a Bean.
+In this example this Middleware will intercept all requests that points to `/users/*`
+
 ```java
 package proxy;
 
@@ -78,7 +85,7 @@ import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
 
 import io.vertx.ext.web.RoutingContext;
 
-@MiddlewareMapping("/users")
+@Middleware("/users/*")
 public class UsersAuthorizerMiddleware extends Middleware {
 
 	@Override
