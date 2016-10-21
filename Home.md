@@ -31,7 +31,7 @@ dependencies {
 ```
 
 #### src/main/java/proxy/Application.java
-Using @EnableBrandenburgProxy will scan your packages already (there is a @ScanComponent insinde that)
+Using `@EnableBrandenburgProxy` will scan your packages already (there is a `@ComponentScan` insinde that).
 
 ```java
 package proxy;
@@ -50,7 +50,7 @@ public class Application {
 ```
 
 #### src/main/java/proxy/AuthorizerMiddleware.java
-Using @Middleware will register your Middleware as a Bean.
+Using `@Middleware` will register your Middleware as a Spring Bean.
 In this example this Middleware will intercept all requests.
 
 ```java
@@ -74,8 +74,8 @@ public class AuthorizerMiddleware extends Middleware {
 ```
 
 #### src/main/java/proxy/UsersAuthorizerMiddleware.java
-Using @Middleware will register your Middleware as a Bean.
-In this example this Middleware will intercept all requests that points to `/users/*`
+Using `@Middleware` will register your Middleware as a Spring Bean.
+In this example this Middleware will intercept all requests that points to `/users/*`.
 
 ```java
 package proxy;
