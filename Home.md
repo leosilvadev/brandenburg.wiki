@@ -10,7 +10,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.github.leosilvadev:brandenburg:0.0.12-SNAPSHOT'
+    compile 'com.github.leosilvadev:brandenburg:0.1.0-SNAPSHOT'
 }
 ```
 
@@ -26,7 +26,7 @@ dependencies {
 <dependency>
   <groupId>com.github.leosilvadev</groupId>
   <artifactId>brandenburg</artifactId>
-  <version>0.0.12-SNAPSHOT</version>
+  <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -50,18 +50,17 @@ public class Application {
 ```
 
 #### src/main/java/proxy/AuthorizerMiddleware.java
-Using `@Middleware` will register your Middleware as a Spring Bean.
 In this example this Middleware will intercept all requests.
+You should anotate your class to be registered as spring bean, like `@Component`.
 
 ```java
 package proxy;
 
-import com.github.leosilvadev.proxy.middlewares.Middleware;
-import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
-
+import org.springframework.stereotype.Component;
+import com.github.leosilvadev.proxy.middlewares.AbstractMiddleware;
 import io.vertx.ext.web.RoutingContext;
 
-@Middleware
+@Component
 public class AuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
@@ -74,23 +73,60 @@ public class AuthorizerMiddleware extends AbstractMiddleware {
 ```
 
 #### src/main/java/proxy/UsersAuthorizerMiddleware.java
-Using `@Middleware` will register your Middleware as a Spring Bean.
 In this example this Middleware will intercept all requests that points to `/users/*`.
+You should anotate your class to be registered as spring bean, like `@Component`.
 
 ```java
 package proxy;
 
-import com.github.leosilvadev.proxy.middlewares.Middleware;
-import com.github.leosilvadev.proxy.middlewares.MiddlewareMapping;
-
+import org.springframework.stereotype.Component;
+import com.github.leosilvadev.proxy.middlewares.AbstractMiddleware;
 import io.vertx.ext.web.RoutingContext;
 
-@Middleware("/users/*")
+@Component
 public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
 	public void handleRequest(RoutingContext context) {
 		context.next();
+	}
+
+	@Override
+	public String path() {
+		return "/users/*";
+	}
+
+
+}
+```
+
+#### src/main/java/proxy/UsersCORSMiddleware.java
+In this example this CORS Middleware will intercept all requests that points to `/users/*`.
+You should anotate your class to be registered as spring bean, like `@Component`.
+
+For CORS middleware you can configure it using the methos:
+- path
+- allowedOriginPattern
+- allowCredentials
+- allowedHeaders
+- allowedMethods
+- exposedHeaders
+
+Check out with details how all properties works at [Vert.x docs](http://vertx.io/docs/apidocs/io/vertx/ext/web/handler/CorsHandler.html)
+
+```java
+package proxy;
+
+import org.springframework.stereotype.Component;
+import com.github.leosilvadev.proxy.middlewares.CORSMiddleware;
+import io.vertx.ext.web.RoutingContext;
+
+@Component
+public class UsersCORSMiddleware extends CORSMiddleware {
+
+	@Override
+	public String path() {
+		return "/users/*";
 	}
 
 }
