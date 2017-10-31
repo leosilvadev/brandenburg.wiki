@@ -56,7 +56,7 @@ Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want
 **api.endpoints.from.path/api.endpoints.to.path (required):** Path of endpoint, will append to api/server url
 
 
-## src/main/resources/myroutes.json
+## myroutes.json
 ```json
 {
 	"my-static-files": {
@@ -107,7 +107,7 @@ Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want
 
 ## Middlewares usage
 
-## com.github.leosilvadev.proxy.middlewares.AuthorizerMiddleware
+## AuthorizerMiddleware.java
 In this example this Middleware will intercept all requests.
 **You should add an instance of this class on middlewares list inside Application class.**
 
@@ -128,7 +128,7 @@ public class AuthorizerMiddleware extends AbstractMiddleware {
 
 ```
 
-## com.github.leosilvadev.proxy.middlewares.UsersAuthorizerMiddleware
+## UsersAuthorizerMiddleware.java
 In this example this Middleware will intercept all requests that points to `/users/*`.
 **You should add an instance of this class on middlewares list inside Application class.**
 
@@ -154,7 +154,7 @@ public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 }
 ```
 
-## com.github.leosilvadev.proxy.middlewares.UsersCORSMiddleware
+## UsersCORSMiddleware.java
 In this example this CORS Middleware will intercept all requests that points to `/users/*`.
 **You should add an instance of this class on middlewares list inside Application class.**
 
