@@ -150,7 +150,9 @@ proxy:
 		"bind": {
 			"active": true,
 			"path":"/images",
-			"append_path":false //All requests to /images will be forwarded to http://myserver:9000 (without append /images)
+			"append_path":false > //All requests to /images will be forwarded to http://myserver:9000 (without append /images)
+***
+
 		},
 		"endpoints": []
 	},
