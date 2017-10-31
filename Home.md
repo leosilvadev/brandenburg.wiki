@@ -25,7 +25,8 @@ docker run brandenburg:v1
 ## Configuration
 Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want to create middlewares you have to add them on the **middlewares** list on the main method.
 
-#### Api-based Binding configuration
+
+## Api-based Binding configuration
 
 **api.url (required):** Base url used to be forwarded to
 
@@ -37,7 +38,8 @@ Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want
 
 **api.bind.append_path (optional, default true):** All requests to eg. **/images** will be forwarded to **http://myserver:9000/images**
 
-#### Endpoint-based Binding configuration
+
+## Endpoint-based Binding configuration
 
 **api.url (required):** Base url used to be forwarded to
 
@@ -54,7 +56,7 @@ Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want
 **api.endpoints.from.path/api.endpoints.to.path (required):** Path of endpoint, will append to api/server url
 
 
-#### src/main/resources/myroutes.json
+## src/main/resources/myroutes.json
 ```json
 {
 	"my-static-files": {
@@ -105,7 +107,7 @@ Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want
 
 ## Middlewares usage
 
-#### com.github.leosilvadev.proxy.middlewares.AuthorizerMiddleware
+## com.github.leosilvadev.proxy.middlewares.AuthorizerMiddleware
 In this example this Middleware will intercept all requests.
 **You should add an instance of this class on middlewares list inside Application class.**
 
@@ -126,7 +128,7 @@ public class AuthorizerMiddleware extends AbstractMiddleware {
 
 ```
 
-#### com.github.leosilvadev.proxy.middlewares.UsersAuthorizerMiddleware
+## com.github.leosilvadev.proxy.middlewares.UsersAuthorizerMiddleware
 In this example this Middleware will intercept all requests that points to `/users/*`.
 **You should add an instance of this class on middlewares list inside Application class.**
 
@@ -152,7 +154,7 @@ public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 }
 ```
 
-#### com.github.leosilvadev.proxy.middlewares.UsersCORSMiddleware
+## com.github.leosilvadev.proxy.middlewares.UsersCORSMiddleware
 In this example this CORS Middleware will intercept all requests that points to `/users/*`.
 **You should add an instance of this class on middlewares list inside Application class.**
 
