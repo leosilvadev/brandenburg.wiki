@@ -1,35 +1,3 @@
-# Config Dependency
-
-## Gradle
-
-```groovy
-repositories {
-    maven {
-        url "https://oss.sonatype.org/content/repositories/public"
-    }
-}
-
-dependencies {
-    compile 'com.github.leosilvadev:brandenburg:0.1.0-SNAPSHOT'
-}
-```
-
-## Maven
-
-```xml
-<repository>
-   <id>oss.sonatype.org.snapshot</id>
-   <name>Oss Sonatype Snapshot</name>
-   <url>https://oss.sonatype.org/content/repositories/public</url>
-</repository>
-
-<dependency>
-  <groupId>com.github.leosilvadev</groupId>
-  <artifactId>brandenburg</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
-
 #### src/main/java/proxy/Application.java
 Using `@EnableBrandenburgProxy` will scan your packages already (there is a `@ComponentScan` insinde that).
 
@@ -42,7 +10,7 @@ import com.github.leosilvadev.proxy.server.EnableBrandenburgProxy;
 @EnableBrandenburgProxy
 public class Application {
 
-	public static void main(String[] args) {
+	public static void main(final String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
 	
@@ -51,7 +19,7 @@ public class Application {
 
 #### src/main/java/proxy/AuthorizerMiddleware.java
 In this example this Middleware will intercept all requests.
-You should anotate your class to be registered as spring bean, like `@Component`.
+You should annotate your class to be registered as spring bean, like `@Component`.
 
 ```java
 package proxy;
@@ -64,7 +32,7 @@ import io.vertx.ext.web.RoutingContext;
 public class AuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
-	public void handleRequest(RoutingContext context) {
+	public void handleRequest(final RoutingContext context) {
 		context.next();
 	}
 
@@ -87,7 +55,7 @@ import io.vertx.ext.web.RoutingContext;
 public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
-	public void handleRequest(RoutingContext context) {
+	public void handleRequest(final RoutingContext context) {
 		context.next();
 	}
 
