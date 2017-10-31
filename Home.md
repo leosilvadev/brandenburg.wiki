@@ -1,12 +1,16 @@
 # Requirements
+
 Environment variable BRANDENBURG_PORT *(default 9000)*
+
 Environment variable BRANDENBURG_ROUTES *(default routes.json)*
+
 
 # How to run
 
 ## Running without any additional middleware
 ```
-docker run -v $PWD/routes.json:/app/routes.json -p 9000:9000 --name brandenburg leosilvadev/brandenburg
+docker run -v $PWD/routes.json:/app/routes.json \
+           -p 9000:9000 --name brandenburg leosilvadev/brandenburg
 ```
 
 
