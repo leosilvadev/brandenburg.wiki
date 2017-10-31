@@ -142,6 +142,23 @@ proxy:
     path: myroutes.json
 ```
 
+#### Api-based Binding configuration
+**api.url (required):** Base url used to be forwarded to
+**api.timeout (optional, default none):** Timeout for the forwarded request, this will be applied to all requests to this api/server
+**api.bind.path (required):** Path used for client to access this api/server
+**api.bind.active (optional, default true):** Status of api binding
+**api.bind.append_path (optional, default true):** All requests to eg. **/images** will be forwarded to **http://myserver:9000/images**
+
+
+#### Endpoint-based Binding configuration
+**api.url (required):** Base url used to be forwarded to
+**api.timeout (optional, default none):** Timeout for the forwarded request, this will be applied to all requests to this api/server
+**api.endpoints.timeout (optional, default none):** Timeout for the forwarded request, this will override the timeout from api-level for this endpoint
+**api.endpoints.from (required):** Configurations of proxy endpoint (where the client will request)
+**api.endpoints.to (required):** Configurations of target endpoint (where the proxy will forward to)
+**api.endpoints.from.method/api.endpoints.to.method (required):** Method of endpoint
+**api.endpoints.from.path/api.endpoints.to.path (required):** Path of endpoint, will append to api/server url
+
 #### src/main/resources/myroutes.json
 ```json
 {
@@ -150,9 +167,7 @@ proxy:
 		"bind": {
 			"active": true,
 			"path":"/images",
-			"append_path":false > //All requests to /images will be forwarded to http://myserver:9000 (without append /images)
-***
-
+			"append_path":false
 		},
 		"endpoints": []
 	},
@@ -162,7 +177,7 @@ proxy:
 		"bind": {
 			"active": true,
 			"path":"/products",
-			"append_path":true //All requests to /products will be forwarded to http://myserver:9000/products
+			"append_path":true
 		},
 		"endpoints": []
 	},
