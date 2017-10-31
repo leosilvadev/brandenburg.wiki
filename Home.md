@@ -4,7 +4,7 @@
 Using `@EnableBrandenburgProxy` will scan your packages already (there is a `@ComponentScan` insinde that).
 
 ```java
-package proxy;
+package com.github.leosilvadev.proxy;
 
 import org.springframework.boot.SpringApplication;
 import com.github.leosilvadev.proxy.server.EnableBrandenburgProxy;
@@ -108,12 +108,12 @@ proxy:
 
 ## Middlewares usage
 
-#### src/main/java/proxy/AuthorizerMiddleware.java
+#### com.github.leosilvadev.proxy.middlewares.AuthorizerMiddleware
 In this example this Middleware will intercept all requests.
 You should annotate your class to be registered as spring bean, like `@Component`.
 
 ```java
-package proxy;
+package com.github.leosilvadev.proxy.middlewares;
 
 import org.springframework.stereotype.Component;
 import com.github.leosilvadev.proxy.middlewares.AbstractMiddleware;
@@ -131,12 +131,12 @@ public class AuthorizerMiddleware extends AbstractMiddleware {
 
 ```
 
-#### src/main/java/proxy/UsersAuthorizerMiddleware.java
+#### com.github.leosilvadev.proxy.middlewares.UsersAuthorizerMiddleware
 In this example this Middleware will intercept all requests that points to `/users/*`.
 You should anotate your class to be registered as spring bean, like `@Component`.
 
 ```java
-package proxy;
+package com.github.leosilvadev.proxy.middlewares;
 
 import org.springframework.stereotype.Component;
 import com.github.leosilvadev.proxy.middlewares.AbstractMiddleware;
@@ -159,7 +159,7 @@ public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 }
 ```
 
-#### src/main/java/proxy/UsersCORSMiddleware.java
+#### com.github.leosilvadev.proxy.middlewares.UsersCORSMiddleware
 In this example this CORS Middleware will intercept all requests that points to `/users/*`.
 You should anotate your class to be registered as spring bean, like `@Component`.
 
@@ -174,7 +174,7 @@ For CORS middleware you can configure it using the methos:
 Check out with details how all properties works at [Vert.x docs](http://vertx.io/docs/apidocs/io/vertx/ext/web/handler/CorsHandler.html)
 
 ```java
-package proxy;
+package com.github.leosilvadev.proxy.middlewares;
 
 import org.springframework.stereotype.Component;
 import com.github.leosilvadev.proxy.middlewares.CORSMiddleware;
