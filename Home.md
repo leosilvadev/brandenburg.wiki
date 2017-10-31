@@ -1,32 +1,25 @@
-## How it works
+# Requirements
+Environment variable BRANDENBURG_PORT *(default 9000)*
+Environment variable BRANDENBURG_ROUTES *(default routes.json)*
 
-#### com.github.leosilvadev.proxy.Application
-Using `@EnableBrandenburgProxy` will scan your packages already (there is a `@ComponentScan` insinde that).
+# How to run
 
-```java
-package com.github.leosilvadev.proxy;
-
-import org.springframework.boot.SpringApplication;
-import com.github.leosilvadev.proxy.server.EnableBrandenburgProxy;
-
-@EnableBrandenburgProxy
-public class Application {
-
-	public static void main(final String[] args) {
-		SpringApplication.run(Application.class, args);
-	}
-	
-}
+## Running without any additional middleware
 ```
-#### src/main/resources/application.yml
-```yml
-server:
-  port: 8080
-
-proxy:
-  routes:
-    path: myroutes.json
+docker run -v $PWD/routes.json:/app/routes.json -p 9000:9000 --name brandenburg leosilvadev/brandenburg
 ```
+
+
+## Build and run locally (if need to add additional middlewares)
+```
+docker build -t brandenburg:v1 .
+docker run brandenburg:v1
+```
+
+# How to configure and add new middlewares
+
+## Configuration
+Class **com.github.leosilvadev.proxy.Application** starts the proxy, if you want to create middlewares you have to add them on the **middlewares** list on the main method.
 
 #### Api-based Binding configuration
 
@@ -110,16 +103,14 @@ proxy:
 
 #### com.github.leosilvadev.proxy.middlewares.AuthorizerMiddleware
 In this example this Middleware will intercept all requests.
-You should annotate your class to be registered as spring bean, like `@Component`.
+**You should add an instance of this class on middlewares list inside Application class.**
 
 ```java
 package com.github.leosilvadev.proxy.middlewares;
 
-import org.springframework.stereotype.Component;
 import com.github.leosilvadev.proxy.middlewares.AbstractMiddleware;
 import io.vertx.ext.web.RoutingContext;
 
-@Component
 public class AuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
@@ -133,16 +124,14 @@ public class AuthorizerMiddleware extends AbstractMiddleware {
 
 #### com.github.leosilvadev.proxy.middlewares.UsersAuthorizerMiddleware
 In this example this Middleware will intercept all requests that points to `/users/*`.
-You should anotate your class to be registered as spring bean, like `@Component`.
+**You should add an instance of this class on middlewares list inside Application class.**
 
 ```java
 package com.github.leosilvadev.proxy.middlewares;
 
-import org.springframework.stereotype.Component;
 import com.github.leosilvadev.proxy.middlewares.AbstractMiddleware;
 import io.vertx.ext.web.RoutingContext;
 
-@Component
 public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 
 	@Override
@@ -161,9 +150,9 @@ public class UsersAuthorizerMiddleware extends AbstractMiddleware {
 
 #### com.github.leosilvadev.proxy.middlewares.UsersCORSMiddleware
 In this example this CORS Middleware will intercept all requests that points to `/users/*`.
-You should anotate your class to be registered as spring bean, like `@Component`.
+**You should add an instance of this class on middlewares list inside Application class.**
 
-For CORS middleware you can configure it using the methos:
+For CORS middleware you can configure it using the methods:
 - path
 - allowedOriginPattern
 - allowCredentials
@@ -180,7 +169,6 @@ import org.springframework.stereotype.Component;
 import com.github.leosilvadev.proxy.middlewares.CORSMiddleware;
 import io.vertx.ext.web.RoutingContext;
 
-@Component
 public class UsersCORSMiddleware extends CORSMiddleware {
 
 	@Override
