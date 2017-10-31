@@ -145,13 +145,22 @@ proxy:
 #### src/main/resources/myroutes.json
 ```json
 {
-	"my-prodcts-api": {
+	"my-static-files": {
+		"url": "http://mystaticserver:9000",
+		"bind": {
+			"active": true,
+			"path":"/images",
+			"append_path":false //All requests to /images will be forwarded to http://myserver:9000 (without append /images)
+		},
+		"endpoints": []
+	},
+	"my-products-api": {
 		"url": "http://myserver:9000",
 		"timeout": 2000,
 		"bind": {
 			"active": true,
 			"path":"/products",
-			"append_path":true
+			"append_path":true //All requests to /products will be forwarded to http://myserver:9000/products
 		},
 		"endpoints": []
 	},
